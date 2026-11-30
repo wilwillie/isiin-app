@@ -39,8 +39,8 @@
         }
         .topbar { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px 12px; }
         .brand { display: inline-flex; align-items: center; gap: 8px; font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
-        .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px; background: var(--gold); color: var(--ink); }
-        .brand-mark svg { width: 22px; height: 22px; }
+        .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; overflow: hidden; border-radius: 10px; background: #fff; }
+        .brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
         .brand-name span { color: #b98f54; }
         .demo-pill { border-radius: 999px; background: #f5f0e7; color: #786240; font-size: 10px; font-weight: 700; padding: 6px 9px; }
         .screen { flex: 1; overflow-y: auto; padding: 8px 18px 22px; }
@@ -84,6 +84,15 @@
         .timeline div::before { position: absolute; top: 3px; left: -21px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: #49845f; content: ""; box-shadow: 0 0 0 1px #49845f; }
         .timeline b { display: block; font-size: 12px; }
         .timeline span { color: var(--muted); font-size: 10px; }
+        .intro-card { display: grid; min-height: 360px; align-content: center; gap: 12px; text-align: center; }
+        .intro-logo { width: 92px; height: 92px; margin: 0 auto 8px; border-radius: 28px; object-fit: contain; }
+        .intro-card h1 { margin-bottom: 0; }
+        .stepper { display: flex; justify-content: center; gap: 6px; margin: 8px 0 18px; }
+        .stepper span { width: 7px; height: 7px; border-radius: 99px; background: #ddd7cc; }
+        .stepper span.active { width: 22px; background: var(--green); }
+        .auth-links { display: flex; justify-content: center; gap: 5px; margin-top: 14px; color: #926b35; font-size: 11px; font-weight: 800; }
+        .danger-button { display: inline-flex; width: 100%; justify-content: center; margin-top: 10px; border: 1px solid #e4caca; border-radius: 12px; background: #fff7f7; color: #a34e4e; padding: 11px 14px; font-size: 12px; font-weight: 800; }
+        .rating { display: flex; justify-content: center; gap: 8px; margin: 14px 0; color: #c28d3e; font-size: 28px; }
         .profile-icon { display: grid; width: 58px; height: 58px; place-items: center; margin-bottom: 14px; border-radius: 20px; background: var(--sand); font-size: 24px; }
         .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); background: #fff; padding: 8px 5px 5px; }
         .tab { display: grid; justify-items: center; gap: 3px; border-radius: 12px; color: #8a938c; font-size: 9px; padding: 6px 2px; }
@@ -103,8 +112,7 @@
             <div class="phone">
                 <header class="topbar">
                     <a class="brand" href="{{ route('prototype.app', ['screen' => 'home']) }}">
-                        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 24.5V12.3L16 7l9.5 5.3v12.2M5 25h22M9 19h14v5H9M11 17.5v1.5M21 17.5v1.5M12 21.5h8M7.8 15.5h2.4M9 14.3v2.4M24.8 8.5v3M23.3 10h3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></span>
-                        <span class="brand-name">isiin<span>.</span></span>
+                        <span class="brand-mark" aria-hidden="true"><img src="{{ asset('brand-logo.png') }}" alt=""></span>
                     </a>
                     <span class="demo-pill">PROTOTYPE</span>
                 </header>
@@ -114,7 +122,72 @@
                         <div class="notice">{{ session('error') }}</div>
                     @endif
 
-                    @if ($screen === 'home')
+                    @if ($screen === 'onboarding-1')
+                        <section class="intro-card">
+                            <img class="intro-logo" src="{{ asset('brand-logo.png') }}" alt="Logo Isiin">
+                            <p class="eyebrow">Selamat datang di isiin</p>
+                            <h1>Ruang yang siap membuat kesan.</h1>
+                            <p>Temukan paket furniture untuk membantu properti tampil lebih hidup dan siap dipasarkan.</p>
+                            <div class="stepper"><span class="active"></span><span></span><span></span></div>
+                            <a class="button dark" href="{{ route('prototype.app', ['screen' => 'onboarding-2']) }}">Lanjut</a>
+                            <a class="auth-links" href="{{ route('prototype.app', ['screen' => 'signin']) }}">Lewati onboarding</a>
+                        </section>
+                    @elseif ($screen === 'onboarding-2')
+                        <section class="intro-card">
+                            <div class="detail-art" style="background:linear-gradient(140deg, #d8c6ad, #344037)">P</div>
+                            <p class="eyebrow">Pilih yang sesuai</p>
+                            <h1>Jelajahi paket pilihanmu.</h1>
+                            <p>Bandingkan gaya, isi paket, durasi sewa, dan harga sebelum membuat pesanan.</p>
+                            <div class="stepper"><span></span><span class="active"></span><span></span></div>
+                            <a class="button dark" href="{{ route('prototype.app', ['screen' => 'onboarding-3']) }}">Lanjut</a>
+                            <a class="auth-links" href="{{ route('prototype.app', ['screen' => 'signin']) }}">Lewati onboarding</a>
+                        </section>
+                    @elseif ($screen === 'onboarding-3')
+                        <section class="intro-card">
+                            <div class="success-mark" aria-hidden="true">✓</div>
+                            <p class="eyebrow">Pesanan lebih terarah</p>
+                            <h1>Pantau prosesnya sampai selesai.</h1>
+                            <p>Mulai dari konfirmasi vendor, pemasangan, hingga ulasan setelah pesanan selesai.</p>
+                            <div class="stepper"><span></span><span></span><span class="active"></span></div>
+                            <a class="button dark" href="{{ route('prototype.app', ['screen' => 'signin']) }}">Mulai sekarang</a>
+                        </section>
+                    @elseif ($screen === 'signin')
+                        <section>
+                            <p class="eyebrow">Akses akun</p>
+                            <h1>Masuk ke isiin.</h1>
+                            <p>Gunakan akun customer atau vendor untuk melanjutkan.</p>
+                            <form method="GET" action="{{ route('prototype.app') }}">
+                                <input type="hidden" name="screen" value="home">
+                                <label class="field-label" for="signin-email">Email</label>
+                                <input class="field" id="signin-email" type="email" placeholder="nama@email.com" required>
+                                <label class="field-label" for="signin-password">Kata sandi</label>
+                                <input class="field" id="signin-password" type="password" placeholder="Masukkan kata sandi" required>
+                                <button class="button dark" type="submit">Masuk</button>
+                            </form>
+                            <div class="auth-links"><span>Belum punya akun?</span><a href="{{ route('prototype.app', ['screen' => 'register']) }}">Daftar</a></div>
+                            <div class="notice">Simulasi prototype: data login tidak dikirim dan tidak membuat sesi akun sungguhan.</div>
+                        </section>
+                    @elseif ($screen === 'register')
+                        <section>
+                            <p class="eyebrow">Buat akun</p>
+                            <h1>Mulai bersama isiin.</h1>
+                            <form method="GET" action="{{ route('prototype.app') }}">
+                                <input type="hidden" name="screen" value="home">
+                                <label class="field-label" for="register-name">Nama</label>
+                                <input class="field" id="register-name" type="text" placeholder="Nama lengkap" required>
+                                <label class="field-label" for="register-email">Email</label>
+                                <input class="field" id="register-email" type="email" placeholder="nama@email.com" required>
+                                <label class="field-label">Saya ingin mendaftar sebagai</label>
+                                <div class="panel">
+                                    <label class="item-row"><span>Customer — sewa paket furniture</span><input type="radio" name="role" checked></label>
+                                    <label class="item-row"><span>Vendor — tawarkan portofolio</span><input type="radio" name="role"></label>
+                                </div>
+                                <button class="button dark" type="submit">Buat akun</button>
+                            </form>
+                            <div class="auth-links"><span>Sudah punya akun?</span><a href="{{ route('prototype.app', ['screen' => 'signin']) }}">Masuk</a></div>
+                            <div class="notice">Simulasi prototype: pendaftaran tidak menyimpan data ke database.</div>
+                        </section>
+                    @elseif ($screen === 'home')
                         <section class="hero">
                             <span class="eyebrow">Home staging, lebih mudah</span>
                             <h1>Ruang menarik, properti lebih berkesan.</h1>
@@ -125,6 +198,12 @@
                                 <button type="submit" aria-label="Cari paket">Cari</button>
                             </form>
                         </section>
+
+                        <div class="auth-links" style="justify-content:flex-start; margin: -8px 0 14px">
+                            <a href="{{ route('prototype.app', ['screen' => 'onboarding-1']) }}">Lihat onboarding</a>
+                            <span>·</span>
+                            <a href="{{ route('prototype.app', ['screen' => 'signin']) }}">Masuk / daftar</a>
+                        </div>
 
                         <div class="chips">
                             @foreach (['Ruang tamu', 'Japandi', 'Scandinavian'] as $term)
@@ -233,6 +312,36 @@
                             </div>
                         </div>
                         <a class="button" href="{{ route('prototype.app', ['screen' => 'catalog']) }}">Cari paket lain</a>
+                    @elseif ($screen === 'feedback')
+                        <section>
+                            <p class="eyebrow">Setelah pesanan selesai</p>
+                            <h1>Bagaimana pengalamanmu?</h1>
+                            <p>Ulasanmu membantu vendor meningkatkan layanan dan membantu customer lain memilih paket.</p>
+                            <form method="GET" action="{{ route('prototype.app', ['screen' => 'profile']) }}">
+                                <div class="rating" aria-label="Pilih rating"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                                <label class="field-label" for="feedback-message">Catatan untuk vendor</label>
+                                <textarea class="field" id="feedback-message" rows="5" placeholder="Ceritakan pengalamanmu..."></textarea>
+                                <button class="button dark" type="submit">Kirim feedback</button>
+                            </form>
+                            <div class="notice">Simulasi prototype: feedback belum dikirim ke vendor sungguhan.</div>
+                        </section>
+                    @elseif ($screen === 'delete-account')
+                        <section>
+                            <p class="eyebrow">Pengaturan akun</p>
+                            <h1>Hapus akun?</h1>
+                            <p>Penghapusan akun bersifat permanen. Data profil dan aktivitas akun tidak dapat dipulihkan.</p>
+                            <div class="notice">Ini adalah simulasi prototype. Tidak ada akun atau data yang benar-benar dihapus.</div>
+                            <a class="danger-button" href="{{ route('prototype.app', ['screen' => 'account-deleted']) }}">Ya, simulasikan hapus akun</a>
+                            <a class="button" href="{{ route('prototype.app', ['screen' => 'profile']) }}">Kembali ke profil</a>
+                        </section>
+                    @elseif ($screen === 'account-deleted')
+                        <section class="intro-card">
+                            <div class="success-mark" aria-hidden="true">✓</div>
+                            <p class="eyebrow">Simulasi selesai</p>
+                            <h1>Akun berhasil dihapus.</h1>
+                            <p>Pada aplikasi nyata, pengguna akan diarahkan keluar dan sesi akunnya diakhiri.</p>
+                            <a class="button dark" href="{{ route('prototype.app', ['screen' => 'onboarding-1']) }}">Kembali ke awal</a>
+                        </section>
                     @else
                         <p class="eyebrow">Akun</p>
                         <h1>Profil customer.</h1>
@@ -243,7 +352,10 @@
                             <div class="item-row"><span>Pesanan aktif</span><strong>1</strong></div>
                             <div class="item-row"><span>Pesanan selesai</span><strong>3</strong></div>
                         </div>
-                        <div class="notice">Informasi akun di layar ini hanya contoh untuk prototype.</div>
+                            <a class="button dark" href="{{ route('prototype.app', ['screen' => 'feedback']) }}">Beri feedback</a>
+                            <a class="danger-button" href="{{ route('prototype.app', ['screen' => 'delete-account']) }}">Hapus akun</a>
+                            <div class="auth-links"><a href="{{ route('prototype.app', ['screen' => 'signin']) }}">Ganti akun / masuk</a></div>
+                            <div class="notice">Informasi akun di layar ini hanya contoh untuk prototype.</div>
                     @endif
                 </main>
 

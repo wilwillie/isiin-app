@@ -40,7 +40,11 @@ class PrototypeController extends Controller
         ],
     ];
 
-    private const SCREENS = ['home', 'catalog', 'detail', 'booking', 'payment', 'success', 'orders', 'profile'];
+    private const SCREENS = [
+        'onboarding-1', 'onboarding-2', 'onboarding-3', 'signin', 'register',
+        'home', 'catalog', 'detail', 'booking', 'payment', 'success', 'orders',
+        'profile', 'feedback', 'delete-account', 'account-deleted',
+    ];
 
     public function __invoke(Request $request): View|RedirectResponse
     {
@@ -78,6 +82,7 @@ class PrototypeController extends Controller
         $activeTab = match ($screen) {
             'catalog', 'detail', 'booking', 'payment' => 'catalog',
             'success', 'orders' => 'orders',
+            'profile', 'feedback', 'delete-account', 'account-deleted' => 'profile',
             default => $screen,
         };
 
