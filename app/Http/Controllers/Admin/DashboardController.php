@@ -15,7 +15,12 @@ class DashboardController extends Controller
         $rate = (float) config('isiin.commission_rate');
         $chartEnd = Carbon::today();
         $chartStart = $chartEnd->copy()->subDays(29);
-        $commissionExpression = 'SUM(ROUND((rental_fee + delivery_fee + installation_fee) * ?, 0))';
+        // PostgreSQL resolves ROUND(integer, integer) when the fee columns are
+        // integers. Explicitly cast both operands so the 0.10 commission rate
+        // is treated as numeric instead of being parsed as an integer.
+        $commissionExpression = DB::connection()->getDriverName() === 'pgsql'
+            ? 'SUM(ROUND(CAST((rental_fee + delivery_fee + installation_fee) AS numeric) * CAST(? AS numeric), 0))'
+            : 'SUM(ROUND((rental_fee + delivery_fee + installation_fee) * ?, 0))';
 
         $totalCommission = (int) (DB::table('orders')
             ->where('status', 'completed')

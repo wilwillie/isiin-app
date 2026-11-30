@@ -25,6 +25,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home')->name('home');
 // Halaman brand story sengaja tidak ditampilkan di navigasi publik.
 Route::view('/brand-story', 'brand.story')->name('brand.story');
+// Dokumentasi use case sengaja tidak ditampilkan di navigasi publik.
+Route::view('/use-case', 'documentation.use-case')->name('documentation.use-case');
 Route::get('/prototype/aplikasi', PrototypeController::class)->name('prototype.app');
 Route::post('/midtrans/notifications', MidtransNotificationController::class)->name('midtrans.notifications');
 Route::get('/paket', [PackageController::class, 'index'])->name('packages.index');
