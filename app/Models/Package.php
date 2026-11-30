@@ -12,7 +12,7 @@ class Package extends Model
 {
     protected $fillable = [
         'vendor_id', 'name', 'description', 'room_type', 'style', 'price', 'duration_days',
-        'delivery_fee', 'installation_fee', 'minimum_room_length', 'minimum_room_width',
+        'delivery_fee', 'installation_fee', 'minimum_room_length', 'minimum_room_width', 'minimum_room_height',
         'image_path', 'is_active',
     ];
 

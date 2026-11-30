@@ -61,8 +61,8 @@
         </div>
         <div class="rounded-2xl bg-[#faf8f3] p-4 sm:p-5">
             <p class="font-semibold">Kebutuhan ruang minimum (opsional)</p>
-            <p class="mt-1 text-xs leading-5 text-ink/55">Isi keduanya jika paket membutuhkan ukuran minimum tertentu agar pelanggan dan vendor bisa menilai kecocokan.</p>
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <p class="mt-1 text-xs leading-5 text-ink/55">Isi panjang, lebar, dan tinggi plafon jika paket membutuhkan batas minimum. Bagian ini boleh dikosongkan.</p>
+            <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 <div>
                     <label class="label" for="minimum_room_length">Panjang minimum (meter)</label>
                     <input class="input" type="number" id="minimum_room_length" name="minimum_room_length" min="0.1" max="1000" step="0.01" value="{{ old('minimum_room_length', $package->minimum_room_length) }}">
@@ -70,6 +70,10 @@
                 <div>
                     <label class="label" for="minimum_room_width">Lebar minimum (meter)</label>
                     <input class="input" type="number" id="minimum_room_width" name="minimum_room_width" min="0.1" max="1000" step="0.01" value="{{ old('minimum_room_width', $package->minimum_room_width) }}">
+                </div>
+                <div>
+                    <label class="label" for="minimum_room_height">Tinggi plafon minimum (meter)</label>
+                    <input class="input" type="number" id="minimum_room_height" name="minimum_room_height" min="0.1" max="100" step="0.01" value="{{ old('minimum_room_height', $package->minimum_room_height) }}">
                 </div>
             </div>
         </div>

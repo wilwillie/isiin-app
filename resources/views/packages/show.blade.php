@@ -54,10 +54,10 @@
                             <p class="mt-2 whitespace-pre-line text-sm leading-7 text-ink/70 sm:text-base">{{ $package->description }}</p>
                         </div>
                     @endif
-                    @if ($package->minimum_room_length && $package->minimum_room_width)
+                    @if ($package->minimum_room_length || $package->minimum_room_width || $package->minimum_room_height)
                         <div class="mt-5 rounded-2xl bg-[#faf8f3] p-4 text-sm">
                             <p class="font-semibold">Kebutuhan ruang minimum</p>
-                            <p class="mt-1 text-ink/65">{{ number_format($package->minimum_room_length, 2, ',', '.') }} × {{ number_format($package->minimum_room_width, 2, ',', '.') }} meter</p>
+                            <p class="mt-1 text-ink/65">{{ $package->minimum_room_length ? number_format($package->minimum_room_length, 2, ',', '.') : '—' }} × {{ $package->minimum_room_width ? number_format($package->minimum_room_width, 2, ',', '.') : '—' }} × {{ $package->minimum_room_height ? number_format($package->minimum_room_height, 2, ',', '.') : '—' }} meter (P × L × T)</p>
                         </div>
                     @endif
                 </div>

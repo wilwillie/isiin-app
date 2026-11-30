@@ -38,8 +38,10 @@
             box-shadow: 0 24px 80px #1723292b;
         }
         .topbar { display: flex; align-items: center; justify-content: space-between; padding: 15px 20px 12px; }
-        .brand { font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
-        .brand span { color: #b98f54; }
+        .brand { display: inline-flex; align-items: center; gap: 8px; font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+        .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px; background: var(--gold); color: var(--ink); }
+        .brand-mark svg { width: 22px; height: 22px; }
+        .brand-name span { color: #b98f54; }
         .demo-pill { border-radius: 999px; background: #f5f0e7; color: #786240; font-size: 10px; font-weight: 700; padding: 6px 9px; }
         .screen { flex: 1; overflow-y: auto; padding: 8px 18px 22px; }
         .screen::-webkit-scrollbar { width: 4px; }
@@ -100,7 +102,10 @@
         <div>
             <div class="phone">
                 <header class="topbar">
-                    <a class="brand" href="{{ route('prototype.app', ['screen' => 'home']) }}">isiin<span>.</span></a>
+                    <a class="brand" href="{{ route('prototype.app', ['screen' => 'home']) }}">
+                        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.5 24.5V12.3L16 7l9.5 5.3v12.2M5 25h22M9 19h14v5H9M11 17.5v1.5M21 17.5v1.5M12 21.5h8M7.8 15.5h2.4M9 14.3v2.4M24.8 8.5v3M23.3 10h3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></span>
+                        <span class="brand-name">isiin<span>.</span></span>
+                    </a>
                     <span class="demo-pill">PROTOTYPE</span>
                 </header>
 

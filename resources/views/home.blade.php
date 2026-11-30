@@ -51,7 +51,7 @@
                             <p class="text-xs font-medium uppercase tracking-wider text-ink/55">Sentuhan kecil, hasil besar</p>
                             <p class="mt-1 font-serif text-lg">Siap bikin jatuh hati</p>
                         </div>
-                        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-xl" aria-hidden="true">⌂</span>
+                        @include('partials.brand', ['compact' => true, 'markClass' => 'grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold text-ink'])
                     </div>
                 </div>
                 <span class="absolute -right-2 top-10 hidden -rotate-6 rounded-xl bg-gold px-4 py-2 text-sm font-bold text-ink shadow-lg sm:block">Home, but better ✨</span>

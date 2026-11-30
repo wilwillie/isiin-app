@@ -117,8 +117,9 @@ class PackageController extends Controller
             'duration_days'    => ['required', 'integer', 'between:1,365'],
             'delivery_fee'     => ['nullable', 'integer', 'min:0'],
             'installation_fee' => ['nullable', 'integer', 'min:0'],
-            'minimum_room_length' => ['nullable', 'required_with:minimum_room_width', 'numeric', 'between:0.1,1000', 'decimal:0,2'],
-            'minimum_room_width' => ['nullable', 'required_with:minimum_room_length', 'numeric', 'between:0.1,1000', 'decimal:0,2'],
+            'minimum_room_length' => ['nullable', 'numeric', 'between:0.1,1000', 'decimal:0,2'],
+            'minimum_room_width' => ['nullable', 'numeric', 'between:0.1,1000', 'decimal:0,2'],
+            'minimum_room_height' => ['nullable', 'numeric', 'between:0.1,100', 'decimal:0,2'],
             'image'            => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'items'            => ['nullable', 'string', 'max:3000'],
         ];
@@ -128,7 +129,7 @@ class PackageController extends Controller
     {
         $payload = Arr::only($data, [
             'name', 'description', 'room_type', 'style', 'price', 'duration_days',
-            'minimum_room_length', 'minimum_room_width',
+            'minimum_room_length', 'minimum_room_width', 'minimum_room_height',
         ]);
         $payload['delivery_fee'] = (int) ($data['delivery_fee'] ?? 0);
         $payload['installation_fee'] = (int) ($data['installation_fee'] ?? 0);

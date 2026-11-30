@@ -9,8 +9,7 @@
             <div class="absolute inset-0 -z-10 bg-gradient-to-t from-[#10191f]/95 via-[#10191f]/55 to-[#10191f]/20"></div>
             <div class="pointer-events-none absolute -right-16 -top-20 -z-10 h-64 w-64 rounded-full border border-white/20"></div>
             <a href="{{ route('home') }}" class="inline-flex w-fit items-center gap-2.5">
-                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gold text-lg text-ink" aria-hidden="true">⌂</span>
-                <span class="font-serif text-2xl">isiin<span class="text-gold">.</span></span>
+                @include('partials.brand', ['markClass' => 'grid h-10 w-10 place-items-center rounded-2xl bg-gold text-ink'])
             </a>
             <div class="max-w-md">
                 <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-gold backdrop-blur">Selamat datang kembali</span>
@@ -23,8 +22,7 @@
         <section class="p-5 sm:p-8 md:p-10 lg:flex lg:flex-col lg:justify-center lg:p-10 xl:p-14">
             <div class="mb-7 lg:hidden">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                    <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gold text-lg text-ink shadow-sm" aria-hidden="true">⌂</span>
-                    <span class="font-serif text-2xl">isiin<span class="text-amber-700">.</span></span>
+                    @include('partials.brand', ['markClass' => 'grid h-10 w-10 place-items-center rounded-2xl bg-gold text-ink shadow-sm', 'textColorClass' => 'text-amber-700'])
                 </a>
             </div>
             <div class="mx-auto w-full max-w-md">

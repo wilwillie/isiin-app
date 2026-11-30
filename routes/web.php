@@ -23,10 +23,13 @@ use Illuminate\Support\Facades\Route;
 
 // Publik
 Route::view('/', 'home')->name('home');
+// Halaman brand story sengaja tidak ditampilkan di navigasi publik.
+Route::view('/brand-story', 'brand.story')->name('brand.story');
 Route::get('/prototype/aplikasi', PrototypeController::class)->name('prototype.app');
 Route::post('/midtrans/notifications', MidtransNotificationController::class)->name('midtrans.notifications');
 Route::get('/paket', [PackageController::class, 'index'])->name('packages.index');
 Route::get('/paket/{package}', [PackageController::class, 'show'])->name('packages.show');
+Route::post('/rekomendasi-ai', [PackageController::class, 'recommend'])->name('packages.recommend');
 Route::get('/cari-vendor', [VendorPortfolioController::class, 'index'])->name('vendors.index');
 Route::get('/vendor/{vendor}/profil', [VendorPortfolioController::class, 'show'])->name('vendors.profile.show');
 Route::get('/vendor/{vendor}/portofolio', [VendorPortfolioController::class, 'show'])->name('vendors.portfolio.show');

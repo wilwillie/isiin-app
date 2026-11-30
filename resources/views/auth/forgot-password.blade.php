@@ -6,8 +6,7 @@
     <div class="mx-auto max-w-xl overflow-hidden rounded-3xl bg-white shadow-xl shadow-ink/10 ring-1 ring-ink/5">
         <div class="bg-gradient-to-r from-[#172329] to-[#344037] px-5 py-6 text-white sm:px-8 sm:py-8">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                <span class="grid h-9 w-9 place-items-center rounded-xl bg-gold text-lg text-ink" aria-hidden="true">⌂</span>
-                <span class="font-serif text-xl">isiin<span class="text-gold">.</span></span>
+                @include('partials.brand', ['markClass' => 'grid h-9 w-9 place-items-center rounded-xl bg-gold text-ink', 'textClass' => 'font-serif text-xl'])
             </a>
         </div>
         <div class="p-5 sm:p-8">

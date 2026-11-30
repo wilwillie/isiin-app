@@ -65,8 +65,8 @@
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-gold">Ringkasan paket</p>
                 <h2 class="mt-2 break-words font-serif text-xl sm:text-2xl">{{ $package->name }}</h2>
                 <p class="mt-2 text-xs leading-5 text-white/65">{{ $package->room_label }} · {{ $package->style }} · {{ $package->vendor->business_name }}</p>
-                @if ($package->minimum_room_length && $package->minimum_room_width)
-                    <p class="mt-2 text-xs leading-5 text-white/75">Kebutuhan ruang minimum: {{ number_format($package->minimum_room_length, 2, ',', '.') }} × {{ number_format($package->minimum_room_width, 2, ',', '.') }} m</p>
+                @if ($package->minimum_room_length || $package->minimum_room_width || $package->minimum_room_height)
+                    <p class="mt-2 text-xs leading-5 text-white/75">Kebutuhan ruang minimum: {{ $package->minimum_room_length ? number_format($package->minimum_room_length, 2, ',', '.') : '—' }} × {{ $package->minimum_room_width ? number_format($package->minimum_room_width, 2, ',', '.') : '—' }} × {{ $package->minimum_room_height ? number_format($package->minimum_room_height, 2, ',', '.') : '—' }} m (P × L × T)</p>
                 @endif
                 <a href="{{ route('vendors.profile.show', $package->vendor) }}" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-white">
                     Lihat profil vendor <span aria-hidden="true">→</span>

@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Isiin') · Isiin</title>
+    <link rel="icon" type="image/png" href="{{ asset('brand-logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     {{-- Tailwind via CDN: praktis untuk pengembangan. Ganti dengan Vite + Tailwind saat produksi. --}}
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -13,7 +14,7 @@
             theme: {
                 extend: {
                     colors: { ink: '#0f1720', sand: '#f6f0e6', gold: '#d6b88a' },
-                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['"Playfair Display"', 'serif'] }
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'], serif: ['"Playfair Display"', 'serif'] }
                 }
             }
         }
@@ -88,8 +89,7 @@
         </div>
         <div class="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 lg:min-h-20 lg:flex-nowrap lg:gap-4">
             <a href="{{ route('home') }}" class="group inline-flex shrink-0 items-center gap-2.5">
-                <span class="grid h-10 w-10 place-items-center rounded-2xl bg-gold text-lg text-ink shadow-md transition group-hover:rotate-6" aria-hidden="true">⌂</span>
-                <span class="font-serif text-2xl tracking-wide">isiin<span class="text-gold">.</span></span>
+                @include('partials.brand', ['markClass' => 'grid h-10 w-10 place-items-center rounded-2xl bg-gold text-ink shadow-md transition group-hover:rotate-6'])
             </a>
             <details class="group relative z-10 lg:hidden">
                 <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/90 transition hover:bg-white/10">
@@ -195,8 +195,7 @@
             <div class="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
                 <div class="max-w-sm">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2.5">
-                        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gold text-lg text-ink" aria-hidden="true">⌂</span>
-                        <span class="font-serif text-xl text-white">isiin<span class="text-gold">.</span></span>
+                        @include('partials.brand', ['markClass' => 'grid h-9 w-9 place-items-center rounded-xl bg-gold text-ink', 'textClass' => 'font-serif text-xl text-white'])
                     </a>
                     <p class="mt-3 leading-6">Ruang yang terasa seperti rumah. Bantu properti tampil lebih menarik dengan staging yang praktis.</p>
                 </div>
