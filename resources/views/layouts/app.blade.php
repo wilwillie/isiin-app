@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Isiin') · Isiin</title>
     <link rel="icon" type="image/png" href="{{ asset('brand-logo.png') }}">
+    <link rel="shortcut icon" href="{{ asset('brand-logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('brand-logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     {{-- Tailwind via CDN: praktis untuk pengembangan. Ganti dengan Vite + Tailwind saat produksi. --}}

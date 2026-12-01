@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Prototype Isiin</title>
+    <link rel="icon" type="image/png" href="{{ asset('brand-logo.png') }}">
+    <link rel="shortcut icon" href="{{ asset('brand-logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('brand-logo.png') }}">
     <style>
         :root {
             color-scheme: light;

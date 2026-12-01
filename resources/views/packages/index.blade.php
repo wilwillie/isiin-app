@@ -16,7 +16,7 @@
         <a href="{{ route('vendors.index') }}" class="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2.5 text-sm font-semibold text-ink transition hover:brightness-95">Cari berdasarkan vendor <span aria-hidden="true">→</span></a>
     </section>
 
-    <section class="card mt-5 overflow-hidden border-gold/30 bg-gradient-to-br from-amber-50 to-white p-5 sm:mt-7 sm:p-6">
+    <section id="ai-assistant" class="card scroll-mt-24 mt-5 overflow-hidden border-gold/30 bg-gradient-to-br from-amber-50 to-white p-5 sm:mt-7 sm:p-6">
         <div class="max-w-2xl">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-amber-700">AI assistant</p>
             <h2 class="mt-2 font-serif text-2xl sm:text-3xl">Bingung memilih paket?</h2>

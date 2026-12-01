@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ChangeRequestController as AdminChangeRequestCont
 use App\Http\Controllers\Admin\VendorController as AdminVendorController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PrototypeController;
 use App\Http\Controllers\MidtransNotificationController;
@@ -22,7 +23,7 @@ use App\Http\Middleware\EnsureRole;
 use Illuminate\Support\Facades\Route;
 
 // Publik
-Route::view('/', 'home')->name('home');
+Route::get('/', HomeController::class)->name('home');
 // Halaman brand story sengaja tidak ditampilkan di navigasi publik.
 Route::view('/brand-story', 'brand.story')->name('brand.story');
 // Dokumentasi use case sengaja tidak ditampilkan di navigasi publik.
