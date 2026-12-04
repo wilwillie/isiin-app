@@ -1,145 +1,272 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Isiin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Isiin adalah marketplace home staging yang mempertemukan pemilik properti dengan vendor penyewaan furniture dan dekorasi. Pengguna dapat mencari paket staging berdasarkan ruangan dan gaya, melihat detail paket serta profil vendor, melakukan pemesanan, membayar melalui payment gateway, memantau status pesanan, dan memberikan ulasan setelah pesanan selesai.
 
-## About Laravel
+Model layanan Isiin bersifat asset-light: furniture, pengiriman, pemasangan, dan pengambilan ditangani oleh vendor. Isiin memperoleh komisi dari transaksi yang berhasil melalui platform.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Demo dan tautan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Landing page: <https://isiin.vercel.app/>
+- Aplikasi: <https://isiin.vercel.app/paket>
+- Prototype interaktif: <https://isiin.vercel.app/prototype/aplikasi>
+- Katalog vendor: <https://isiin.vercel.app/cari-vendor>
+- Repository: <https://github.com/wilwillie/isiin-app>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur utama
 
-## Learning Laravel
+- Katalog paket furniture berdasarkan tipe ruangan, gaya, harga, dan durasi sewa.
+- Profil vendor, portofolio, rating, dan ulasan.
+- Rekomendasi paket berdasarkan kebutuhan ruangan, gaya, budget, dan ukuran.
+- Pemesanan dengan jadwal sewa, alamat properti, detail ruangan, dan foto ruangan.
+- Verifikasi vendor dan pengelolaan paket furniture.
+- Pembayaran melalui Midtrans Snap.
+- Pemantauan status pesanan dari konfirmasi hingga pengambilan furniture.
+- Permintaan pengambilan lebih awal.
+- Ulasan setelah pesanan selesai.
+- Sengketa dengan bukti foto, pesan, dan penyelesaian oleh admin.
+- Pengelolaan profil, password, dan penghapusan akun.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Role dan hak akses
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Customer
 
-## Laravel Sponsors
+Customer adalah pemilik properti atau pengguna yang membutuhkan layanan home staging. Customer dapat:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+1. Membuat akun dan mengelola profil.
+2. Menjelajahi katalog serta mencari paket furniture.
+3. Melihat detail paket, vendor, portofolio, rating, dan ulasan.
+4. Mengisi detail pemesanan, termasuk tanggal sewa, alamat, ukuran ruangan, dan foto ruangan.
+5. Membayar pesanan yang sudah dikonfirmasi vendor.
+6. Memantau status pesanan.
+7. Membatalkan pesanan sesuai status dan aturan yang berlaku.
+8. Meminta pengambilan furniture lebih awal.
+9. Mengajukan sengketa dan mengirim bukti.
+10. Memberikan rating dan ulasan setelah pesanan selesai.
 
-### Premium Partners
+### Vendor
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Vendor adalah penyedia furniture dan layanan pemasangan. Vendor dapat:
 
-## Contributing
+1. Membuat akun dan mengajukan profil bisnis.
+2. Mengelola paket furniture, harga, durasi, biaya pengiriman, dan pemasangan.
+3. Mengelola portofolio proyek.
+4. Melihat pesanan yang masuk.
+5. Menerima, menolak, atau meminta informasi tambahan dari customer.
+6. Menandai furniture sudah dipasang.
+7. Menandai pesanan selesai setelah furniture diambil.
+8. Mengajukan sengketa jika diperlukan.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Perubahan profil, password, atau penghapusan akun vendor diajukan melalui sistem dan perlu ditinjau admin.
 
-## Code of Conduct
+### Admin
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Admin mengelola operasional dan moderasi platform. Admin dapat:
 
-## Security Vulnerabilities
+1. Melihat dashboard statistik pengguna, pesanan, dan komisi.
+2. Memverifikasi atau menonaktifkan status vendor.
+3. Meninjau permintaan perubahan profil vendor.
+4. Memantau aktivitas paket dan transaksi.
+5. Meninjau sengketa, bukti, dan percakapan.
+6. Menyelesaikan sengketa antara customer dan vendor.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Alur penggunaan aplikasi
 
-## Midtrans Sandbox
+### Alur Customer
 
-Pembayaran menggunakan Midtrans Snap mode redirect. Server membuat transaksi Snap, customer menyelesaikan pembayaran di halaman Midtrans, lalu status pesanan hanya berubah menjadi `paid` setelah webhook Midtrans tervalidasi.
+1. Customer membuka katalog dan memilih paket berdasarkan ruangan, gaya, harga, atau durasi.
+2. Customer melihat detail paket, isi furniture, profil vendor, portofolio, dan ulasan.
+3. Customer mengisi formulir pemesanan, yaitu tanggal sewa, alamat properti, ukuran ruangan, tinggi plafon, dan foto ruangan.
+4. Sistem membuat pesanan dengan status `pending`.
+5. Vendor memeriksa detail pesanan, lalu menerima, menolak, atau meminta informasi tambahan.
+6. Jika diterima, status pesanan berubah menjadi `confirmed` dan customer dapat melakukan pembayaran.
+7. Setelah pembayaran terverifikasi, status berubah menjadi `paid`.
+8. Vendor mengantarkan dan memasang furniture. Status berubah menjadi `installed`.
+9. Setelah masa sewa berakhir atau customer meminta pengambilan lebih awal, status berubah menjadi `pickup_pending`.
+10. Vendor mengambil furniture dan menandai pesanan selesai dengan status `completed`.
+11. Customer dapat memberikan rating dan ulasan.
 
-1. Ambil **Sandbox Server Key** dan **Signature Secret Key** dari Midtrans Dashboard Sandbox → **Settings → Access Keys → General Credentials**. Keduanya berbeda: Server Key untuk request API, Signature Secret Key untuk verifikasi notifikasi.
-2. Isi `.env` (jangan commit key):
+### Alur Vendor
 
-   ```dotenv
-   MIDTRANS_SERVER_KEY=SB-Mid-server-...
-   MIDTRANS_SIGNATURE_KEY=...
-   MIDTRANS_IS_PRODUCTION=false
-   APP_URL=http://127.0.0.1:8000
-   ```
+1. Vendor mendaftar dan melengkapi informasi bisnis.
+2. Admin memeriksa dan memverifikasi vendor.
+3. Vendor menambahkan paket furniture beserta foto, harga, durasi, dan biaya layanan.
+4. Customer membuat pesanan melalui paket tersebut.
+5. Vendor memeriksa detail properti dan menentukan apakah pesanan dapat dipenuhi.
+6. Vendor memproses pemasangan, pengambilan, dan penyelesaian pesanan.
 
-3. Jalankan migrasi dan bersihkan cache konfigurasi:
+### Alur Admin
 
-   ```sh
-   php artisan migrate
-   php artisan config:clear
-   ```
+1. Admin masuk ke dashboard.
+2. Admin memverifikasi vendor dan memantau paket yang tersedia.
+3. Admin meninjau permintaan perubahan data vendor.
+4. Admin menangani sengketa dengan memeriksa deskripsi, foto bukti, dan pesan dari pihak terkait.
+5. Admin menetapkan penyelesaian dan mengubah status sengketa menjadi `resolved`.
 
-4. Jalankan aplikasi, lalu atur **Payment Notification URL** di dashboard ke `https://<domain-publik>/midtrans/notifications`. Midtrans perlu mengakses URL publik; untuk pengembangan lokal, expose port aplikasi dengan tunnel seperti ngrok. Atur juga Finish Redirect URL di Snap Preferences agar customer kembali ke aplikasi setelah checkout.
-5. Login sebagai customer, buka pesanan yang sudah dikonfirmasi vendor, lalu pilih **Bayar via Midtrans**. Pembayaran uji kartu Sandbox dapat memakai nomor `4811 1111 1111 1114`, CVV `123`, tanggal kedaluwarsa masa depan, dan OTP `112233`.
+## Pembayaran melalui Midtrans
 
-Webhook memverifikasi signature, mata uang, dan nominal sebelum mengubah status order. Redirect dari browser tidak dianggap bukti pembayaran.
+Isiin menggunakan Midtrans Snap sebagai payment gateway. Pembayaran hanya tersedia untuk pesanan yang sudah dikonfirmasi vendor.
 
-## Deploy demo ke Vercel
+### Cara melakukan pembayaran
 
-Aplikasi Laravel ini dijalankan sebagai container melalui [Vercel Container Runtime](https://vercel.com/docs/functions/runtimes/container). Root `Dockerfile` mengatur Apache sebagai web server. Pilih preset **Container** saat membuat project jika Vercel tidak mendeteksinya otomatis.
+1. Login sebagai customer.
+2. Buka menu pesanan.
+3. Pilih pesanan dengan status `confirmed`.
+4. Tekan **Bayar via Midtrans**.
+5. Sistem membuat transaksi Snap dan mengarahkan customer ke halaman checkout Midtrans.
+6. Customer memilih metode pembayaran yang tersedia dan menyelesaikan pembayaran.
+7. Midtrans mengirim notifikasi ke endpoint `/midtrans/notifications`.
+8. Server memverifikasi signature, status transaksi, mata uang, dan nominal pembayaran.
+9. Pesanan hanya berubah menjadi `paid` jika notifikasi valid dan pembayaran berstatus berhasil, seperti `settlement` atau `capture` dengan fraud status yang diterima.
 
-Untuk demo tanpa layanan berbayar, satu project [Supabase Free](https://supabase.com/pricing) dapat menyediakan PostgreSQL dan Storage. Free project dapat dijeda setelah tidak aktif; batas yang tercantum saat ini adalah 500 MB database dan 1 GB file storage. Buat dua bucket Storage: `isiin-public` untuk foto paket/portofolio dan `isiin-private` untuk foto pesanan/bukti sengketa. Jadikan hanya bucket publik yang public. Berkas privat dibaca lewat route Laravel yang memeriksa autentikasi dan izin akses.
+Redirect browser saja tidak dianggap sebagai bukti pembayaran. Status pembayaran ditentukan oleh webhook Midtrans yang telah diverifikasi server.
 
-Atur environment variables di Vercel:
+### Mode Sandbox
+
+Untuk pengujian lokal, gunakan kredensial Midtrans Sandbox. Contoh kartu uji:
+
+- Nomor kartu: `4811 1111 1111 1114`
+- CVV: `123`
+- Kedaluwarsa: tanggal di masa depan
+- OTP: `112233`
+
+Gunakan data Sandbox hanya untuk pengujian. Jangan memasukkan server key atau signature key ke repository.
+
+## Prototype interaktif
+
+Prototype pada `/prototype/aplikasi` digunakan untuk mencoba alur antarmuka tanpa transaksi nyata. Prototype mencakup:
+
+- Onboarding.
+- Sign in dan register.
+- Main screen dan katalog.
+- Pencarian dan detail paket.
+- Booking demo.
+- Simulasi pembayaran.
+- Konfirmasi pesanan.
+- Pemantauan status pesanan.
+- Profile dan delete account.
+- Simulasi feedback.
+
+Data pada prototype bersifat contoh dan tidak membuat pesanan atau pembayaran sungguhan.
+
+## Tech stack
+
+- **Back-end:** PHP 8.2+, Laravel 12, MVC, Eloquent ORM, middleware, validation, session, queue, scheduler.
+- **Front-end:** Laravel Blade, Tailwind CSS 4, Vite 7, JavaScript, Axios.
+- **Database:** PostgreSQL melalui Supabase untuk production; SQLite untuk local development atau testing.
+- **Payment:** Midtrans Snap.
+- **File storage:** Supabase Storage melalui S3-compatible filesystem, dengan bucket publik dan privat.
+- **AI recommendation:** Ollama sebagai opsi AI lokal dengan fallback local ranking.
+- **Web server dan deployment:** Apache, Docker, dan Vercel Container Runtime.
+- **Quality tools:** PHPUnit, Laravel Pint, Composer, npm, Git, dan GitHub.
+
+## Instalasi lokal
+
+### Prasyarat
+
+- PHP 8.2 atau lebih baru.
+- Composer.
+- Node.js dan npm.
+- SQLite atau PostgreSQL.
+- Git.
+
+### Setup
+
+```sh
+git clone https://github.com/wilwillie/isiin-app.git
+cd isiin
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install
+npm run build
+php artisan serve
+```
+
+Pada macOS/Linux, gunakan `cp .env.example .env` sebagai pengganti `copy .env.example .env`.
+
+Untuk pengembangan dengan hot reload, jalankan:
+
+```sh
+npm run dev
+```
+
+Atur `APP_URL`, konfigurasi database, dan kredensial layanan eksternal di `.env`. Jangan commit file `.env`.
+
+## Konfigurasi Midtrans lokal
+
+Tambahkan kredensial Sandbox ke `.env`:
+
+```dotenv
+MIDTRANS_SERVER_KEY=SB-Mid-server-...
+MIDTRANS_SIGNATURE_KEY=...
+MIDTRANS_IS_PRODUCTION=false
+APP_URL=http://127.0.0.1:8000
+```
+
+Untuk menerima webhook di komputer lokal, gunakan URL publik dari tunnel seperti ngrok, lalu atur Payment Notification URL Midtrans ke:
+
+```text
+https://<domain-publik>/midtrans/notifications
+```
+
+Setelah mengubah environment variable, bersihkan cache konfigurasi:
+
+```sh
+php artisan config:clear
+```
+
+## Pengambilan furniture otomatis
+
+Jika masa sewa berakhir dan customer tidak meminta pengambilan lebih awal, pesanan dapat masuk ke status `pickup_pending` secara otomatis. Jalankan scheduler Laravel saat development:
+
+```sh
+php artisan schedule:work
+```
+
+Scheduler memeriksa pesanan setiap hari sesuai zona waktu `APP_DISPLAY_TIMEZONE`, yang secara default menggunakan `Asia/Jakarta`.
+
+## Testing
+
+Jalankan seluruh test dengan:
+
+```sh
+php artisan test
+```
+
+atau:
+
+```sh
+composer test
+```
+
+Test mencakup autentikasi, role access, katalog vendor, pricing paket, alur pesanan, pembayaran Midtrans, review, dispute, file privat, dan dashboard admin.
+
+## Deployment
+
+Aplikasi dapat dijalankan sebagai container menggunakan Docker dan Vercel Container Runtime. Untuk production, gunakan PostgreSQL dan object storage seperti Supabase, atur `APP_URL` ke domain HTTPS, dan konfigurasi webhook Midtrans ke domain production.
+
+Environment variable penting:
 
 ```dotenv
 APP_ENV=production
 APP_DEBUG=false
-APP_KEY=base64:<hasil php artisan key:generate --show>
-APP_URL=https://<domain-vercel>
+APP_KEY=base64:<application-key>
+APP_URL=https://<production-domain>
 APP_DISPLAY_TIMEZONE=Asia/Jakarta
 DB_CONNECTION=pgsql
-DB_URL=<pooled connection URL PostgreSQL dari Supabase>
+DB_URL=<postgresql-connection-url>
 SESSION_DRIVER=database
 CACHE_STORE=database
 QUEUE_CONNECTION=sync
-LOG_CHANNEL=stderr
 
-MIDTRANS_SERVER_KEY=<Sandbox Server Key>
-MIDTRANS_SIGNATURE_KEY=<Sandbox Signature Key>
+MIDTRANS_SERVER_KEY=<sandbox-or-production-server-key>
+MIDTRANS_SIGNATURE_KEY=<signature-key>
 MIDTRANS_IS_PRODUCTION=false
-
-PUBLIC_FILESYSTEM_DRIVER=s3
-PRIVATE_FILESYSTEM_DRIVER=s3
-AWS_ACCESS_KEY_ID=<Supabase S3 access key>
-AWS_SECRET_ACCESS_KEY=<Supabase S3 secret key>
-AWS_DEFAULT_REGION=<region project dari konfigurasi S3 Supabase>
-AWS_BUCKET=isiin-public
-AWS_PRIVATE_BUCKET=isiin-private
-AWS_ENDPOINT=https://<project-ref>.storage.supabase.co/storage/v1/s3
-AWS_URL=https://<project-ref>.supabase.co/storage/v1/object/public/isiin-public
-AWS_USE_PATH_STYLE_ENDPOINT=true
 ```
 
-Ambil S3 access key, secret key, endpoint, dan region dari **Project Settings → Storage → S3 Connection** di Supabase. S3 access key Supabase memberi akses server-side ke semua bucket, jadi simpan hanya sebagai Vercel environment variables. Upload file JPG di `storage/app/public/packages/` ke bucket `isiin-public` dengan prefix `packages/`.
-
-Jangan commit `.env` atau kredensial. Aktifkan ekstensi PHP `pdo_pgsql` pada PHP CLI lokal, lalu jalankan migrasi satu kali setelah project Vercel terhubung dan environment Production tersedia:
-
-```sh
-vercel link
-vercel env run -e production -- php artisan migrate --force
-```
-
-Jika ingin mengisi data demo, unggah file JPG di `storage/app/public/packages/` ke bucket publik dengan prefix `packages/`. Atur `DEMO_SEED_PASSWORD` dengan password acak minimal 16 karakter, lalu jalankan `vercel env run -e production -- php artisan db:seed --force`. Semua akun demo memakai password tersebut; jangan gunakan password bawaan `password` pada URL publik.
-
-Set `APP_URL` ke domain production Vercel, misalnya `https://isiin-app.vercel.app`. Di Midtrans Sandbox, set **Payment Notification URL** ke `https://<domain-vercel>/midtrans/notifications` dan **Finish Redirect URL** ke domain production Vercel. Notification URL adalah webhook server-to-server; Finish Redirect URL adalah tujuan customer setelah pembayaran. Jika transaksi Snap lama masih memakai URL ngrok, mulai transaksi pembayaran baru setelah environment Vercel diperbarui.
-
-## Pengambilan furniture
-
-Customer dapat mengonfirmasi permintaan pengambilan lebih awal dari detail pesanan saat statusnya masih dalam masa sewa. Vendor tidak perlu menyetujui permintaan tersebut; setelah furniture benar-benar diambil, vendor menandai pesanan selesai. Jika customer tidak meminta lebih awal, pesanan otomatis masuk status **Menunggu pengambilan** sehari setelah tanggal akhir sewa.
-
-Jalankan scheduler Laravel agar perpindahan otomatis aktif. Untuk pengembangan lokal, jalankan `php artisan schedule:work` di terminal terpisah. Scheduler memeriksa pesanan setiap hari pukul 00:05 menurut zona waktu `APP_DISPLAY_TIMEZONE` (default `Asia/Jakarta`). Di production, jalankan `php artisan schedule:run` setiap menit melalui cron atau Windows Task Scheduler.
-
-## Prototype aplikasi mobile
-
-Badge Google Play dan App Store pada halaman utama membuka prototype interaktif di `/prototype/aplikasi`. Prototype mencakup katalog, detail paket, formulir booking demo, simulasi pembayaran, dan status pesanan. Data paket hanya contoh; prototype ini tidak membuat pesanan atau memproses pembayaran sungguhan.
+Simpan semua credentials sebagai environment variables pada platform deployment. Jangan menaruh key, password, atau file `.env` di repository publik.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Project ini menggunakan [MIT License](https://opensource.org/licenses/MIT).
